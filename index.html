@@ -73,17 +73,14 @@ footer #next{background:var(--gold);border-color:var(--gold);color:#1b1400;font-
 const GO='<svg class="cue" viewBox="0 0 100 100" role="img" aria-label="עיגול ירוק"><circle cx="50" cy="50" r="46" fill="#2fbf71"/><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3"/></svg>';
 const STOP='<svg class="cue" viewBox="0 0 100 100" role="img" aria-label="תמרור עצור"><polygon points="30,2 70,2 98,30 98,70 70,98 30,98 2,70 2,30" fill="#e5322d"/><polygon points="32,7 68,7 93,32 93,68 68,93 32,93 7,68 7,32" fill="none" stroke="#fff" stroke-width="3.5"/><text x="50" y="61" text-anchor="middle" font-family="Rubik,Arial" font-weight="800" font-size="28" fill="#fff">עצור</text></svg>';
 
-// a = automatic, i = inhibition (never more than 3 in a row, as in the paper)
+// a = automatic, i = inhibition: fixed pseudo-random order, as in the paper (never more than 3 in a row)
 const T=[
  {s:'השמש זורחת במזרח ושוקעת ב',w:'מערב',c:'a'},
  {s:'הדבורים בכוורת מייצרות',w:'דבש',c:'i',p3:'אופניים',p1:'פרחים',r1:'קשור להקשר'},
- {s:'לפני שחוצים את הכביש מסתכלים ימינה ו',w:'שמאלה',c:'a'},
- {s:'שלגיה ושבעת ה',w:'גמדים',c:'i',p3:'מקרר',p1:'נסיכה',r1:'קשור להקשר'},
  {s:'את המרק אוכלים עם',w:'כף',c:'i',p3:'חלון',p1:'מזלג',r1:'קשור למילת המטרה'},
+ {s:'לפני שחוצים את הכביש מסתכלים ימינה ו',w:'שמאלה',c:'a'},
  {s:'החתול רדף אחרי ה',w:'עכבר',c:'a'},
- {s:'אחרי הגשם הופיעה בשמיים',w:'קשת',c:'i',p3:'מספריים',p1:'שמש',r1:'קשור להקשר'},
- {s:'הוא נעל את הדלת ושם בכיס את ה',w:'מפתח',c:'a'},
- {s:'בבוקר חלבו את הפרה וקיבלו',w:'חלב',c:'i',p3:'גיטרה',p1:'גבינה',r1:'קשור למילת המטרה'}
+ {s:'אחרי הגשם הופיעה בשמיים',w:'קשת',c:'i',p3:'מספריים',p1:'שמש',r1:'קשור להקשר'}
 ];
 
 // steps: 0 intro, then per trial 3 phases (sentence+cue, reveal), then end screens
